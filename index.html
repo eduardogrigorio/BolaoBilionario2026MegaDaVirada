@@ -222,13 +222,14 @@ footer strong{color:var(--tinta)}
 <script>
 "use strict";
 /* Depois de publicar a aba SITE da planilha na web (formato CSV), cole o link aqui. */
-var CONFIG = { csvUrl: "", refreshMs: 60000 };
+var CONFIG = { csvUrl: "https://docs.google.com/spreadsheets/d/e/2PACX-1vT0LwYzHHP7vohAmYQR8c77jpNA5y-UUn8y-jlmHGtVzPhJHZ2_BYsF1e_zOi3Ixb9U5_w0ARHA8UuX/pub?gid=100&single=true&output=csv", refreshMs: 60000 };
 
 /* Instantâneo usado só enquanto o link acima estiver vazio ou indisponível. */
 var FALLBACK = {
-  stamp: "09/12/2026 11:50",
+  stamp: "09/12/2026 13:05",
   meta: {TOTAL_COTAS:"100",CONCURSO:"3100",DATA_SORTEIO:"01/01/2027",DEZENAS:"3,5,10,16,19,24,27,32,35,46,52,57",PREMIO_ESTIMADO:"1000000000",VALOR_COTA:"55,44"},
-  people: "Arilma N.|Arivonaldo S.|Beatriz R.|Bete|Carina O.|Carlos A.|Diego N.|Douglas M.|Edson M.|Gizelia A.|Haroldo N.|Jadson S.|Jair O.|Josué S.|Jurandir D.|Laiza L.|Luciana T.|Luiz O.|Marcelo L.|Marcia R.|Maria C.|Mario C.|Michel S.|Nancy M.|Osmário P.|Pedro B.|Raimundo L.|Selma S.|Sidney B.|Tais S.|Talita C.|Tatiana F.|Thaís F.|Thalita M.|Thiago P.|Aguardando nome|Aguardando nome|Aguardando nome".split("|")
+  people: "Arilma N.|Arivonaldo S.|Beatriz R.|Bete|Carina O.|Carlos A.|Diego N.|Douglas M.|Edson M.|Gizelia A.|Haroldo N.|Jadson S.|Jair O.|Josué S.|Jurandir D.|Laiza L.|Luciana T.|Luiz O.|Marcelo L.|Marcia R.|Maria C.|Mario C.|Michel S.|Nancy M.|Osmário P.|Pedro B.|Raimundo B.|Selma S.|Sidney B.|Tais S.|Talita C.|Tatiana F.|Thaís F.|Thalita M.|Thiago P.|Aguardando nome|Aguardando nome|Aguardando nome|Andreia C.".split("|"),
+  pendentes: ["Andreia C."]
 };
 
 var state = { people: [], meta: {}, filter: "all", term: "", stamp: "" };
@@ -336,7 +337,7 @@ function apply(data, stamp) {
   data.people = list;
   state.people = data.people; state.meta = data.meta; state.stamp = stamp; renderTop(); renderList(); }
 function useFallback() {
-  apply({ people: FALLBACK.people.map(function (n) { return { name: n, pix: true, rec: false }; }), meta: FALLBACK.meta },
+  apply({ people: FALLBACK.people.map(function (n) { return { name: n, pix: FALLBACK.pendentes.indexOf(n) < 0, rec: false }; }), meta: FALLBACK.meta },
     "Instantâneo de " + FALLBACK.stamp + ". A atualização automática começa quando a planilha for conectada.");
 }
 function load() {
