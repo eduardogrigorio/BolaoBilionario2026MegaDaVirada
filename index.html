@@ -36,17 +36,22 @@ Para mudar textos, edite o HTML. Os números e a lista vêm da base de dados.
 - A lista mostra 15 pessoas por página. Para mudar, ajuste PAGE_SIZE no
   script. A busca e os filtros funcionam sobre a lista inteira.
 
-3) PALETA DE CORES (fortuna e sorte: verde principal e amarelo ouro)
-Verde profundo .... #053b27  topo
-Verde esmeralda ... #08623f  capa, seção da lista e títulos
-Amarelo ouro ...... #f5c21b  botões, barra, bolas pagas e molduras
-Ouro claro ........ #ffe169  título principal e destaques sobre verde
-Verde botão ....... #12874e  botão do grupo de WhatsApp
-Fundo ............. #eef8f1  página
-Cartão ............ #ffffff  volante, prêmios e recibo
-Texto ............. #0b2e1f  apoio #456253
-SIM ............... texto #08623f, fundo #d6f2df
-NÃO ............... texto #775300, fundo #ffefb8
+3) PALETA DE CORES (inspirada na lotérica, com verde de trevo)
+Azul Caixa ........ #005ca9  topo, seção da lista, botões em contorno
+Azul escuro ....... #06335f  fundos de destaque e sombras
+Laranja ........... #f28c00  barra de progresso, filtros, botão de ação
+Laranja claro ..... #ffe3b8  realces suaves
+Verde ............. #1f9d6b  fundo de destaque, bolas das cotas
+Verde escuro ...... #126b49  textos e contornos em verde
+Verde do botão .... #0d6b36  botão do grupo de WhatsApp
+Trevo ............. #2bb24a  folhas do trevo; contorno #176b2c; caule #1d7a33
+Papel ............. #e9f4ee  fundo da página
+Linha do papel .... #bfdccd  divisórias
+Tinta ............. #0e2a47  texto principal
+Cinza azulado ..... #51657a  textos de apoio
+Caneta ............ #1b3fa0  marcas azuis no volante
+SIM ............... texto #17803a, fundo #dff3e5
+NÃO ............... texto #8a4f00, fundo #ffeccc
 As cores ficam nas variáveis do início do bloco de estilo. Mudando lá,
 a página inteira acompanha.
 
@@ -62,14 +67,20 @@ a página inteira acompanha.
 - Botões, filtros, campo de busca, paginação e etiquetas SIM e NÃO:
   sempre totalmente arredondados (formato de pílula).
 - Cartões grandes (volante, prêmios, recibo): cantos suaves.
-- Cotas: bolas. Pago = bola dourada com brilho. Reservado sem PIX = bola com
+- Cotas: bolas. Pago = bola verde com brilho. Reservado sem PIX = bola com
   contorno tracejado. Livre = bola simples.
 - Volante da Mega-Sena: 60 números, com as dezenas jogadas marcadas com um X
-  verde.
+  azul.
 - Lista: recibo com tracejado, número, apelido, PIX, comprovante e data e
   hora do PIX. No celular, a data e hora vão para baixo do apelido.
-- Logo: trevo de quatro folhas verde em círculo dourado, ao lado do nome.
+- Logo: trevo de quatro folhas verde em círculo branco, ao lado do nome.
   O mesmo trevo é o ícone da aba do navegador.
+- Navbar: links em pílula no cabeçalho fixo, acima da barra de progresso.
+  A seção visível fica em branco com texto azul (aria-current). Em telas
+  de até 880 pixels os links ficam num botão Menu que abre e fecha uma
+  lista com todos os links (fecha ao escolher um link, no Esc e ao
+  tocar fora). Ao criar uma seção nova, dê um id a ela e
+  inclua o link no menu, na mesma ordem em que aparece na página.
 - Botão do grupo de WhatsApp: verde escuro, ícone branco, no topo e no
   rodapé.
 
@@ -100,85 +111,68 @@ a página inteira acompanha.
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="light">
-<meta name="theme-color" content="#053b27">
+<meta name="theme-color" content="#005ca9">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://docs.google.com https://*.googleusercontent.com; img-src data:; base-uri 'none'; form-action 'none'">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2231%22 fill=%22%23ffe169%22/%3E%3Cpath d=%22M33 35C35 43 33 50 28 57%22 fill=%22none%22 stroke=%22%231d7a33%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(32 31) scale(.95)%22 fill=%22%2312874e%22 stroke=%22%2306432b%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath transform=%22rotate(0)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(90)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(180)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(270)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%239be7ae%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%22.9%22%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(0)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(90)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(180)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(270)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3C/g%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg viewBox=%220 0 64 64%22 xmlns=%22http://www.w3.org/2000/svg%22%3E%3Ccircle cx=%2232%22 cy=%2232%22 r=%2231%22 fill=%22%23fff%22/%3E%3Cpath d=%22M33 35C35 43 33 50 28 57%22 fill=%22none%22 stroke=%22%231d7a33%22 stroke-width=%223.2%22 stroke-linecap=%22round%22/%3E%3Cg transform=%22translate(32 31) scale(.95)%22 fill=%22%232bb24a%22 stroke=%22%23176b2c%22 stroke-width=%221.4%22 stroke-linejoin=%22round%22%3E%3Cpath transform=%22rotate(0)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(90)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(180)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3Cpath transform=%22rotate(270)%22 d=%22M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z%22/%3E%3C/g%3E%3Cg fill=%22none%22 stroke=%22%239be7ae%22 stroke-width=%221.6%22 stroke-linecap=%22round%22 opacity=%22.9%22%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(0)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(90)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(180)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3Cpath transform=%22translate(32 31) scale(.95) rotate(270)%22 d=%22M-5-13C-7-16-9-17-10-16%22/%3E%3C/g%3E%3C/svg%3E">
 <title>Bolão Bilionário da Mega da Virada</title>
 <style>
 :root{
-  --fundo:#eef8f1;
-  --topo:#053b27;
-  --capa:radial-gradient(ellipse at 85% 10%,rgba(245,194,27,.38) 0,transparent 55%),linear-gradient(160deg,#0b7a4b,#065034);
-  --lista:#08623f;
-  --card:#ffffff;
-  --card2:#e4f4e9;
-  --linha:#c4e2cf;
-  --texto:#0b2e1f;
-  --mudo:#456253;
-  --titulo:#08623f;
-  --destaque:#f5c21b;
-  --forte:#c69200;
-  --claro:#ffe169;
-  --sobre:#2a1d00;
-  --marca:#08623f;
-  --ok:#08623f;
-  --okf:#d6f2df;
-  --espera:#775300;
-  --esperaf:#ffefb8;
-  --wa:#12874e;
-  --watx:#ffffff;
-  --waborda:#f5c21b;
-  --wahover:#0d6e3f;
-  --logof:#ffe169;
-  --folha:#12874e;
-  --folhab:#06432b;
-  --brilho:#9be7ae;
+  --azul:#005ca9; --azul-escuro:#06335f; --laranja:#f28c00; --laranja-claro:#ffe3b8;
+  --verde:#1f9d6b; --verde-escuro:#126b49; --papel:#e9f4ee; --papel-linha:#bfdccd;
+  --tinta:#0e2a47; --mudo:#51657a; --caneta:#1b3fa0; --branco:#fff;
+  --ok:#17803a; --ok-fundo:#dff3e5; --espera:#8a4f00; --espera-fundo:#ffeccc;
   --fonte:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
   --mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:96px}
-body{margin:0;font-family:var(--fonte);color:var(--texto);background:var(--fundo);line-height:1.55;touch-action:manipulation;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;scroll-padding-top:var(--topbar-h,130px)}
+body{margin:0;font-family:var(--fonte);color:var(--tinta);background:var(--papel);line-height:1.55;touch-action:manipulation;-webkit-text-size-adjust:100%}
 .wrap{max-width:1040px;margin:0 auto;padding:0 18px}
 a{color:inherit}
-.skip{position:absolute;left:-999px;top:8px;background:var(--card);color:var(--texto);padding:8px 14px;border-radius:999px;z-index:20}
+.skip{position:absolute;left:-999px;top:8px;background:#fff;color:var(--azul);padding:8px 14px;border-radius:999px;z-index:20}
 .skip:focus{left:8px}
-:focus-visible{outline:3px solid var(--claro);outline-offset:2px}
+:focus-visible{outline:3px solid var(--laranja);outline-offset:2px}
 
 /* Faixa superior: identidade da lotérica + barra de progresso */
-.topbar{position:sticky;top:0;z-index:10;background:var(--topo);color:#fff;border-bottom:3px solid var(--destaque)}
-.bar-row{display:grid;grid-template-columns:auto 1fr;gap:6px 24px;align-items:center;padding-top:10px;padding-bottom:10px}
+.topbar{position:sticky;top:0;z-index:10;background:var(--azul);color:#fff;border-bottom:4px solid var(--laranja)}
+.bar-row{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-areas:"logo menu" "meter meter";gap:6px 24px;align-items:center;padding-top:8px;padding-bottom:10px}
 .logo{display:inline-flex;align-items:center;gap:9px;font-weight:800;font-size:19px;letter-spacing:-.2px;text-decoration:none;white-space:nowrap}
-.logo i{font-style:normal;color:var(--destaque)}
-.trevo circle{fill:var(--logof)}.trevo g{fill:var(--folha);stroke:var(--folhab)}.trevo g+g{fill:none;stroke:var(--brilho)}.trevo svg>path{stroke:var(--folhab)}
+.logo i{font-style:normal;color:var(--laranja)}
 .trevo{display:inline-block;width:34px;height:34px;flex:none;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35))}.trevo svg{display:block;width:100%;height:100%}
-.meter{min-width:0}
+.logo{grid-area:logo}
+.menu{grid-area:menu;justify-self:end;min-width:0;max-width:100%}
+.menu ul{display:flex;gap:4px;margin:0;padding:0;list-style:none;overflow-x:auto;scrollbar-width:none}
+.menu ul::-webkit-scrollbar{display:none}
+.menu a{display:block;white-space:nowrap;padding:7px 14px;min-height:36px;border:2px solid transparent;border-radius:999px;color:#fff;font-weight:700;font-size:15px;text-decoration:none}
+.menu a:hover{background:rgba(255,255,255,.16)}
+.menu a[aria-current=true]{background:#fff;color:var(--azul)}
+.meter{grid-area:meter;min-width:0}
 .track{height:18px;border-radius:9px;background:rgba(255,255,255,.22);overflow:hidden}
-.fill{height:100%;width:0;border-radius:9px;background:linear-gradient(90deg,var(--forte),var(--claro));transition:width .8s ease-out}
+.fill{height:100%;width:0;border-radius:9px;background:var(--laranja);transition:width .8s ease-out}
 .meter-text{margin:4px 0 0;font-size:14px;font-variant-numeric:tabular-nums}
 .meter-text b{font-weight:800}
-@media (max-width:640px){.bar-row{grid-template-columns:1fr}.logo{font-size:17px}}
+@media (max-width:640px){.bar-row{grid-template-columns:minmax(0,1fr);grid-template-areas:"logo" "menu" "meter";gap:4px}.logo{font-size:17px}.trevo{width:30px;height:30px}.menu{justify-self:stretch}.menu a{min-height:40px;padding:8px 14px}.track{height:14px}.meter-text{font-size:13px;margin-top:3px}}
 
 /* Capa: o volante da Mega-Sena */
-.hero{background:var(--capa);color:#fff;padding:36px 0 44px}
+.hero{background:var(--verde);color:#fff;padding:36px 0 44px}
 .hero-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:32px;align-items:center}
 h1{margin:0 0 12px;font-size:clamp(32px,6vw,52px);line-height:1.04;letter-spacing:-1.2px;font-weight:800;text-wrap:balance}
 .lead{margin:0 0 20px;font-size:18px;max-width:34ch}
 .facts{margin:0 0 24px;padding:0;list-style:none;display:grid;gap:6px;font-size:16px}
 .facts strong{font-weight:800}
-.btn{display:inline-block;background:var(--destaque);color:var(--sobre);font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:44px}
-.btn:hover{background:var(--claro)}
-.btn-wa{display:inline-flex;align-items:center;gap:10px;background:var(--wa);color:var(--watx);font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:44px;border:3px solid var(--waborda)}
-.btn-wa:hover{background:var(--wahover)}
-.btn-wa svg{width:22px;height:22px;flex:none;fill:currentColor}
+.btn{display:inline-block;background:var(--laranja);color:#2b1700;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:44px}
+.btn:hover{background:#ffa21f}
+.btn-wa{display:inline-flex;align-items:center;gap:10px;background:#0d6b36;color:#fff;font-weight:800;text-decoration:none;padding:13px 22px;border-radius:999px;min-height:44px;border:3px solid #fff}
+.btn-wa:hover{background:#0a5329}
+.btn-wa svg{width:22px;height:22px;flex:none;fill:#fff}
 .acoes{display:flex;flex-wrap:wrap;gap:12px}
-.volante{background:var(--card);color:var(--texto);border:1px solid var(--linha);border-radius:14px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(0,0,0,.4);transform:rotate(1.2deg)}
-.volante-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 10px;font-weight:800;color:var(--titulo);font-size:15px}
+.volante{background:#fff;color:var(--tinta);border-radius:14px;padding:14px 14px 12px;box-shadow:0 10px 30px rgba(6,51,31,.35);transform:rotate(1.2deg)}
+.volante-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:0 2px 10px;font-weight:800;color:var(--verde-escuro);font-size:15px}
 .volante-head span:last-child{font-weight:600;color:var(--mudo);font-size:13px}
-.nums{display:grid;grid-template-columns:repeat(10,1fr);gap:4px}
-.n{position:relative;aspect-ratio:1/1.15;display:grid;place-items:center;border:1.5px solid var(--linha);border-radius:4px;font-size:clamp(10px,2.1vw,15px);font-weight:600;color:var(--mudo);font-variant-numeric:tabular-nums;background:var(--card2)}
-.n.m{font-weight:800;color:var(--texto);background:var(--card);border-color:var(--destaque)}
-.n.m::before,.n.m::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--marca);opacity:.85;transform-origin:center}
+.nums{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.n{position:relative;aspect-ratio:1/1.15;display:grid;place-items:center;border:1.5px solid var(--verde);border-radius:4px;font-size:clamp(10px,2.1vw,15px);font-weight:600;color:var(--verde-escuro);font-variant-numeric:tabular-nums;background:#f6fbf8}
+.n.m{font-weight:800;background:#fff}
+.n.m::before,.n.m::after{content:"";position:absolute;left:8%;right:8%;top:50%;height:3px;margin-top:-1.5px;border-radius:2px;background:var(--caneta);transform-origin:center}
 .n.m::before{transform:rotate(48deg) scaleX(1);animation:x1 .35s ease-out backwards;animation-delay:calc(var(--i)*70ms + 200ms)}
 .n.m::after{transform:rotate(-48deg) scaleX(1);animation:x2 .35s ease-out backwards;animation-delay:calc(var(--i)*70ms + 320ms)}
 @keyframes x1{from{transform:rotate(48deg) scaleX(0)}}
@@ -191,83 +185,90 @@ h2{margin:0 0 6px;font-size:clamp(24px,4vw,32px);line-height:1.15;letter-spacing
 .sec-sub{margin:0 0 20px;color:var(--mudo);max-width:62ch}
 
 /* Cotas: 100 quadrados, um por cota */
-.cotas{display:grid;grid-template-columns:repeat(10,1fr);gap:7px;max-width:560px}
-.c{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(10px,2.4vw,14px);font-weight:700;font-variant-numeric:tabular-nums;border:2px solid var(--linha);color:var(--mudo);background:var(--card)}
-.c.ok{background:radial-gradient(circle at 32% 28%,var(--claro) 0,var(--destaque) 55%,var(--forte) 100%);border-color:var(--forte);color:var(--sobre);box-shadow:0 2px 4px rgba(0,0,0,.3)}
-.c.pend{border:2px dashed var(--destaque);color:var(--espera);background:var(--card)}
+.cotas{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:7px;max-width:560px}
+.c{aspect-ratio:1;display:grid;place-items:center;border-radius:50%;font-size:clamp(10px,2.4vw,14px);font-weight:700;font-variant-numeric:tabular-nums;border:2px solid var(--papel-linha);color:var(--mudo);background:#f7fbf9}
+.c.ok{background:radial-gradient(circle at 32% 28%,#ffc266 0,var(--laranja) 55%,#d97800 100%);border-color:#d97800;color:#2b1700;box-shadow:0 2px 4px rgba(120,60,0,.3)}
+.c.pend{border:2px dashed var(--laranja);color:var(--espera);background:#fff}
 .legend{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 0;padding:0;list-style:none;font-size:14px;color:var(--mudo)}
-.legend span{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid var(--linha);background:var(--card)}
-.legend .l-ok{background:var(--destaque);border-color:var(--destaque)}
-.legend .l-pend{border:2px dashed var(--destaque);background:var(--card)}
+.legend span{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px;border:2px solid var(--papel-linha);background:#f7fbf9}
+.legend .l-ok{background:var(--laranja);border-color:var(--laranja)}
+.legend .l-pend{border:2px dashed var(--laranja);background:#fff}
 .cotas-wrap{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:32px;align-items:start}
 @media (max-width:820px){.cotas-wrap{grid-template-columns:1fr}}
 
-.premios{background:var(--card);border-radius:14px;padding:18px 20px;border:1px solid var(--linha)}
+.premios{background:#fff;border-radius:14px;padding:18px 20px;border:1px solid var(--papel-linha)}
 .premios h3{margin:0 0 10px;font-size:18px}
 .premios table{width:100%;border-collapse:collapse;font-size:15px}
-.premios th,.premios td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--linha);vertical-align:top}
+.premios th,.premios td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--papel-linha);vertical-align:top}
 .premios th{font-weight:600;color:var(--mudo);font-size:13px}
 .premios tr:last-child td{border-bottom:0}
 .premios p{margin:12px 0 0;font-size:13px;color:var(--mudo)}
 
 /* Lista: recibo térmico */
-.recibo-sec{background:var(--lista);color:#fff}
-.recibo-sec .sec-sub{color:rgba(255,255,255,.75)}
+.recibo-sec{background:var(--azul);color:#fff}
+.recibo-sec .sec-sub{color:#cfe3f5}
 .tools{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 label.busca{flex:1 1 240px}
-input[type=search]{width:100%;height:46px;border:2px solid transparent;border-radius:999px;padding:0 20px;font:inherit;background:var(--card);color:var(--texto)}
+input[type=search]{width:100%;height:46px;border:2px solid transparent;border-radius:999px;padding:0 20px;font:inherit;background:#fff;color:var(--tinta)}
 .tabs{display:flex;gap:6px;flex-wrap:wrap}
 .tab{height:46px;padding:0 16px;border-radius:999px;border:2px solid rgba(255,255,255,.45);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 .tab:hover{background:rgba(255,255,255,.12)}
-.tab[aria-pressed=true]{background:var(--destaque);border-color:var(--destaque);color:var(--sobre)}
-.recibo{position:relative;background:var(--card);color:var(--texto);max-width:640px;margin:0 auto 12px;padding:22px 22px 26px;font-family:var(--mono);font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
-.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(-45deg,transparent 6px,var(--card) 0) 0 0/12px 9px,linear-gradient(45deg,transparent 6px,var(--card) 0) 0 0/12px 9px}
+.tab[aria-pressed=true]{background:#fff;border-color:#fff;color:var(--azul)}
+.recibo{position:relative;background:#fff;color:#14202e;max-width:640px;margin:0 auto 12px;padding:22px 22px 26px;font-family:var(--mono);font-size:14px;box-shadow:0 12px 30px rgba(0,0,0,.28)}
+.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-9px;height:9px;background:linear-gradient(-45deg,transparent 6px,#fff 0) 0 0/12px 9px,linear-gradient(45deg,transparent 6px,#fff 0) 0 0/12px 9px}
 .recibo-top{text-align:center;margin:0 0 6px;font-weight:700;font-size:15px}
-.recibo-top small{display:block;font-weight:400;color:var(--mudo);font-size:12.5px}
-.tracejado{border:0;border-top:2px dashed var(--linha);margin:12px 0}
+.recibo-top small{display:block;font-weight:400;color:#4b5b6b;font-size:12.5px}
+.tracejado{border:0;border-top:2px dashed #aab6c2;margin:12px 0}
 .recibo table{width:100%;border-collapse:collapse}
 .recibo th{font-weight:700;text-align:left;padding:4px 0}
 .recibo th:nth-child(n+3),.recibo td:nth-child(n+3){text-align:center}
-.recibo .sub{display:none;color:var(--mudo);font-size:11.5px;font-weight:400;margin-top:1px}
+.recibo .sub{display:none;color:#6b7886;font-size:11.5px;font-weight:400;margin-top:1px}
 .pag{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;margin:14px 0 4px;font-family:var(--fonte)}
-.pag button{min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:2px solid var(--linha);background:var(--card);color:var(--texto);font:inherit;font-weight:700;cursor:pointer}
-.pag button:hover:not(:disabled){background:var(--card2)}
-.pag button[aria-current=page]{background:var(--destaque);border-color:var(--destaque);color:var(--sobre)}
+.pag button{min-width:40px;height:40px;padding:0 10px;border-radius:999px;border:2px solid var(--azul);background:#fff;color:var(--azul);font:inherit;font-weight:700;cursor:pointer}
+.pag button:hover:not(:disabled){background:#e6f0fa}
+.pag button[aria-current=page]{background:var(--azul);color:#fff}
 .pag button:disabled{opacity:.4;cursor:default}
-.pag .gap{padding:0 2px;color:var(--mudo)}
-.pag-info{flex-basis:100%;text-align:center;margin:0 0 2px;font-size:12.5px;color:var(--mudo)}
-.recibo td.dtc{font-size:12px;color:var(--mudo);white-space:nowrap}
+.pag .gap{padding:0 2px;color:#6b7886}
+.pag-info{flex-basis:100%;text-align:center;margin:0 0 2px;font-size:12.5px;color:#4b5b6b}
+.recibo td.dtc{font-size:12px;color:#33475b;white-space:nowrap}
 .recibo th:first-child,.recibo td:first-child{width:46px;text-align:left;font-variant-numeric:tabular-nums}
-.recibo td.ord{color:var(--mudo)}
-.espera{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:var(--card2);color:var(--mudo);font-size:11.5px;font-weight:700}
-.recibo td{padding:7px 0;border-bottom:1px dotted var(--linha);overflow-wrap:anywhere}
+.recibo td.ord{color:#6b7886}
+.espera{display:inline-block;margin-left:4px;padding:1px 7px;border-radius:999px;background:#e8eef6;color:#33475b;font-size:11.5px;font-weight:700}
+.recibo td{padding:7px 0;border-bottom:1px dotted #c3ccd6;overflow-wrap:anywhere}
 .recibo tr:last-child td{border-bottom:0}
-.recibo td.muted{color:var(--mudo);font-style:italic}
+.recibo td.muted{color:#6b7886;font-style:italic}
 .pill{display:inline-block;min-width:52px;padding:2px 10px;border-radius:999px;font-weight:700;font-size:13px}
-.pill.sim{background:var(--okf);color:var(--ok)}
-.pill.nao{background:var(--esperaf);color:var(--espera)}
-.vazio{padding:18px 0;text-align:center;color:var(--mudo)}
-.carimbo{margin:6px 0 0;font-size:12.5px;color:var(--mudo);text-align:center}
+.pill.sim{background:var(--ok-fundo);color:var(--ok)}
+.pill.nao{background:var(--espera-fundo);color:var(--espera)}
+.vazio{padding:18px 0;text-align:center;color:#4b5b6b}
+.carimbo{margin:6px 0 0;font-size:12.5px;color:#4b5b6b;text-align:center}
 @media (max-width:620px){.recibo .dtc{display:none}.recibo .sub{display:block}}
 @media (max-width:520px){.pag{gap:4px}.pag button{min-width:36px;padding:0 6px}.recibo{padding:18px 14px 22px;font-size:13px}.pill{min-width:44px;padding:2px 6px}}
 
 footer{padding:34px 0 40px;font-size:14px;color:var(--mudo)}
 footer p{margin:0 0 8px;max-width:72ch}
-footer strong{color:var(--texto)}
-.f-h{margin:0 0 8px;font-size:21px;line-height:1.25;color:var(--texto)}
+footer strong{color:var(--tinta)}
+.f-h{margin:0 0 8px;font-size:21px;line-height:1.25;color:var(--tinta)}
 .f-h2{margin-top:30px}
-.f-q{margin:18px 0 4px;font-size:16px;color:var(--titulo)}
+.f-q{margin:18px 0 4px;font-size:16px;color:var(--tinta)}
 footer .passos{margin:0 0 12px;padding-left:22px;max-width:72ch}
 footer .passos li{margin:0 0 6px}
+.menu-btn{display:none;grid-area:btn;justify-self:end;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.menu-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.menu-btn[aria-expanded=true]{background:#fff;color:var(--azul)}
+@media (max-width:880px){
+  .mm .bar-row{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"logo btn" "meter meter";gap:4px 12px}
+  .mm .menu-btn{display:inline-flex}
+  .mm .menu{display:none;position:absolute;left:0;right:0;top:100%;margin:0;background:var(--azul-escuro);border-bottom:4px solid var(--laranja);padding:12px 18px 16px;box-shadow:0 14px 24px rgba(0,0,0,.28)}
+  .mm.open .menu{display:block}
+  .mm .menu ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;overflow:visible}
+  .mm .menu a{display:flex;align-items:center;justify-content:center;min-height:46px;border-color:rgba(255,255,255,.35);font-size:16px}
+}
+/* Telas muito pequenas, celular deitado e telas grandes */
+@media (max-width:360px){.wrap{padding:0 12px}.logo{font-size:16px}.menu a{padding:8px 11px;font-size:14px}.cotas{gap:4px}.nums{gap:3px}.recibo{padding:16px 10px 20px;font-size:12.5px}.recibo th:first-child,.recibo td:first-child{width:34px}.btn,.btn-wa{padding:12px 16px}.tab{padding:0 12px}.premios{padding:14px}.hero{padding:28px 0 34px}section{padding:32px 0}}
+@media (max-height:520px) and (orientation:landscape){.topbar{position:static}html{scroll-padding-top:12px}}
+@media (min-width:1400px){.wrap{max-width:1200px}.cotas-wrap{grid-template-columns:minmax(0,600px) minmax(0,1fr)}.cotas{max-width:600px}}
 @media (prefers-reduced-motion:reduce){.fill{transition:none}.n.m::before,.n.m::after{animation:none}html{scroll-behavior:auto}}
-
-/* Toques de ouro */
-h1,.facts strong,.meter-text b,.recibo-sec h2{color:var(--claro)}
-.topbar{border-bottom-width:4px}
-.volante,.recibo{border:3px solid var(--destaque)}
-.recibo::after{display:none}
-.premios{border:2px solid var(--destaque)}
-section h2::after{content:"";display:block;width:64px;height:5px;border-radius:999px;margin-top:8px;background:linear-gradient(90deg,var(--forte),var(--claro))}
 </style>
 </head>
 <body>
@@ -275,7 +276,18 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
 
 <header class="topbar">
   <div class="wrap bar-row">
-    <a class="logo" href="#" translate="no"><span class="trevo" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M33 35C35 43 33 50 28 57" fill="none" stroke="#1d7a33" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(32 31) scale(.95)" fill="#2bb24a" stroke="#176b2c" stroke-width="1.4" stroke-linejoin="round"><path transform="rotate(0)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(90)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(180)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(270)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/></g><g fill="none" stroke="#9be7ae" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path transform="translate(32 31) scale(.95) rotate(0)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(90)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(180)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(270)" d="M-5-13C-7-16-9-17-10-16"/></g></svg></span>Bolão <i>Bilionário</i></a>
+    <a class="logo" href="#inicio" translate="no"><span class="trevo" aria-hidden="true"><svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="31" fill="#fff"/><path d="M33 35C35 43 33 50 28 57" fill="none" stroke="#1d7a33" stroke-width="3.2" stroke-linecap="round"/><g transform="translate(32 31) scale(.95)" fill="#2bb24a" stroke="#176b2c" stroke-width="1.4" stroke-linejoin="round"><path transform="rotate(0)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(90)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(180)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/><path transform="rotate(270)" d="M0 0C-4-4-14-8-14-17C-14-24-7-26-4-21C-2-24 2-24 4-21C7-26 14-24 14-17C14-8 4-4 0 0Z"/></g><g fill="none" stroke="#9be7ae" stroke-width="1.6" stroke-linecap="round" opacity=".9"><path transform="translate(32 31) scale(.95) rotate(0)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(90)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(180)" d="M-5-13C-7-16-9-17-10-16"/><path transform="translate(32 31) scale(.95) rotate(270)" d="M-5-13C-7-16-9-17-10-16"/></g></svg></span>Bolão <i>Bilionário</i></a>
+    <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="menu-ico" d="M4 7h16M4 12h16M4 17h16"/></svg><span id="menu-txt">Menu</span></button>
+    <nav class="menu" id="menu" aria-label="Seções do site">
+      <ul>
+        <li><a href="#inicio">Início</a></li>
+        <li><a href="#sec-cotas">Cotas</a></li>
+        <li><a href="#premios">Prêmios</a></li>
+        <li><a href="#participantes">Participantes</a></li>
+        <li><a href="#como-participar">Como entrar</a></li>
+        <li><a href="#regras">Regras</a></li>
+      </ul>
+    </nav>
     <div class="meter">
       <div class="track" id="bar" role="progressbar" aria-label="Cotas com PIX confirmado" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="fill" id="fill"></div></div>
       <p class="meter-text" aria-live="polite"><b id="pix">0</b> de <span id="total">100</span> cotas com PIX confirmado. Faltam <b id="missing">0</b>.</p>
@@ -284,7 +296,7 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
 </header>
 
 <main>
-  <div class="hero">
+  <div class="hero" id="inicio">
     <div class="wrap hero-grid">
       <div>
         <h1>Bolão Bilionário da Mega da Virada</h1>
@@ -300,10 +312,10 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
     </div>
   </div>
 
-  <section aria-labelledby="h-cotas">
+  <section id="sec-cotas" aria-labelledby="h-cotas">
     <div class="wrap">
       <h2 id="h-cotas">As 100 cotas do bolão</h2>
-      <p class="sec-sub">Cada bola é uma cota. Fica dourada quando o PIX é confirmado.</p>
+      <p class="sec-sub">Cada bola é uma cota. Fica laranja quando o PIX é confirmado.</p>
       <div class="cotas-wrap">
         <div>
           <div class="cotas" id="cotas"></div>
@@ -313,7 +325,7 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
             <li><span></span>Livre</li>
           </ul>
         </div>
-        <div class="premios">
+        <div class="premios" id="premios">
           <h3>O que o jogo pode render</h3>
           <table>
             <thead><tr><th scope="col">Se o sorteio tiver</th><th scope="col">O bolão leva</th></tr></thead>
@@ -360,7 +372,7 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
 
 <footer>
   <div class="wrap">
-    <h2 class="f-h">🍀 Como garantir sua cota?</h2>
+    <h2 class="f-h" id="como-participar">🍀 Como garantir sua cota?</h2>
     <p>Quer entrar no nosso time de futuros bilionários? É fácil!</p>
     <ol class="passos">
       <li>Faça o PIX de <strong>R$ 55,44</strong> por cota.</li>
@@ -370,7 +382,7 @@ section h2::after{content:"";display:block;width:64px;height:5px;border-radius:9
     <p>⏰ <strong>Prazo:</strong> até 18/12/2026 ou enquanto houver cotas disponíveis.</p>
     <p>Temos apenas <strong>100 cotas</strong>! Se houver mais interessados do que vagas, a prioridade será de quem realizar o PIX primeiro, respeitando a data e o horário da transação.</p>
     <p><a class="btn-wa" href="https://chat.whatsapp.com/EavfvlLx46V2OVNoeU6zJG?s=cl&amp;p=i&amp;iam=2" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.2 14.2c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.2-4.6-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.8-.1 1.4z"/></svg>Entrar no grupo do WhatsApp</a></p>
-    <h2 class="f-h f-h2">🤝 Combinado é combinado! Entenda nosso bolão.</h2>
+    <h2 class="f-h f-h2" id="regras">🤝 Combinado é combinado! Entenda nosso bolão.</h2>
     <p>Queremos todo mundo na torcida, mas também queremos que tudo fique bem claro. Confira como funciona:</p>
     <h3 class="f-q">💰 Quanto custa participar?</h3>
     <p>A aposta completa custa R$ 5.544,00 e será dividida em 100 cotas iguais. Cada participante paga R$ 55,44 e terá direito a 1/100 da participação no bolão. Não cobramos taxa de organização nem obtemos lucro com as cotas.</p>
@@ -564,6 +576,39 @@ Array.prototype.forEach.call(document.querySelectorAll(".tab"), function (b) {
     renderList();
   });
 });
+/* Navbar: mede o cabeçalho fixo e marca a seção que está na tela. */
+(function () {
+  var head = document.querySelector(".topbar");
+  var links = Array.prototype.slice.call(document.querySelectorAll("#menu a"));
+  var targets = links.map(function (a) { return document.getElementById(a.getAttribute("href").slice(1)); });
+  var ticking = false;
+  var btn = document.getElementById("menu-btn"), ico = document.getElementById("menu-ico"), txt = document.getElementById("menu-txt");
+  head.classList.add("mm");
+  function setOpen(o) {
+    head.classList.toggle("open", o); btn.setAttribute("aria-expanded", o ? "true" : "false");
+    ico.setAttribute("d", o ? "M6 6l12 12M18 6L6 18" : "M4 7h16M4 12h16M4 17h16"); txt.textContent = o ? "Fechar" : "Menu";
+  }
+  btn.addEventListener("click", function () { setOpen(!head.classList.contains("open")); });
+  links.forEach(function (a) { a.addEventListener("click", function () { setOpen(false); }); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape" && head.classList.contains("open")) { setOpen(false); btn.focus(); } });
+  document.addEventListener("click", function (e) { if (head.classList.contains("open") && !head.contains(e.target)) setOpen(false); });
+  window.addEventListener("resize", function () { if (window.innerWidth > 880) setOpen(false); });
+  function measure() { document.documentElement.style.setProperty("--topbar-h", (head.offsetHeight + 12) + "px"); }
+  function mark() {
+    ticking = false;
+    var line = head.offsetHeight + 24, idx = 0;
+    targets.forEach(function (t, i) { if (t && t.getBoundingClientRect().top <= line) idx = i; });
+    if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) idx = targets.length - 1;
+    links.forEach(function (a, i) {
+      if (i === idx) { a.setAttribute("aria-current", "true"); var ul = a.parentNode.parentNode; var l = a.offsetLeft - ul.offsetLeft; if (l < ul.scrollLeft || l + a.offsetWidth > ul.scrollLeft + ul.clientWidth) ul.scrollLeft = Math.max(0, l - 16); }
+      else a.removeAttribute("aria-current");
+    });
+  }
+  function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(mark); } }
+  measure(); mark();
+  window.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", function () { measure(); mark(); });
+})();
 load();
 if (CONFIG.csvUrl) setInterval(load, CONFIG.refreshMs);
 </script>
